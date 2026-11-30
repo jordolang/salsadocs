@@ -42,6 +42,7 @@ live on the server, so the app mostly collects input, calls the API and shows th
         <File name="sell.tsx" />
         <File name="new-order.tsx" />
         <File name="text-friends.tsx" />
+        <File name="share-card.tsx" />
       </Folder>
       <Folder name="components">
         <File name="ui.tsx" />
@@ -92,11 +93,12 @@ an order screen.
 | Lock | `lock.tsx` | `POST /unlock` (through the session); **Delete my account** sends the typed PIN to `POST /account/delete` |
 | Home tab | `(tabs)/index.tsx` | `GET /me`; sales, average order and shortcuts to Sell, Phone order, My orders and Team |
 | Orders tab | `(tabs)/orders.tsx` | `GET /orders`; finishes or cancels an unfinished card sale |
-| Team tab | `(tabs)/team.tsx` | `GET /organizer/overview`, `GET /organizer/sellers`, `POST /organizer/invite`, PIN reset, group PIN change |
+| Team tab | `(tabs)/team.tsx` | `GET /organizer/overview`, `GET /organizer/sellers`, `POST /organizer/invite`, PIN reset, group PIN change; leaderboard, and for organizers the team sale alerts switch and the prize editor (both off by default) |
 | More tab | `(tabs)/more.tsx` | Card reader & Tap to Pay settings, sign out, **Delete my account** (`POST /account/delete`) |
 | Sell (register) | `sell.tsx` | `GET /catalog`, `POST /orders`, card calls |
 | Phone order | `new-order.tsx` | `GET /catalog`, `POST /orders`, card calls |
 | Text friends | `text-friends.tsx` | shares the seller's link, then `POST /me/shared` |
+| Story card | `share-card.tsx` | shares a 9:16 story card (logo, goal thermometer, QR code) or a caption, then `POST /me/shared` |
 
 The four tabs live under `src/app/(tabs)/` with a bottom tab bar (`(tabs)/_layout.tsx`), styled dark with a gold accent since #805.
 

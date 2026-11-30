@@ -6,7 +6,7 @@ itself lives in a separate monorepo, [`jordolang/josemadridsalsa`](https://githu
 
 Start here if you want to know what the platform is made of, how the pieces talk to each
 other, and where to go next. Everything below was checked against the monorepo at commit
-`e19519a` (23 November 2026).
+`c4fc43e` (30 November 2026).
 
 > **Planning in progress.** The full outline for the rest of this documentation, and the
 > list of what is stale or missing today, is in
@@ -97,7 +97,7 @@ The primary Next.js 16 app and the home of almost all product code: the public s
 customer accounts, cart and checkout, recipes and the Heat Index blog, wholesale, the
 staff admin panel (`/admin`), the desktop shell (`/admin-desktop`), point of sale
 (`/pos`), kiosk screens (`/kiosk`), about fifty API groups under `app/api`, every
-webhook (`stripe`, `paypal`, `square`, `easypost`, `resend`, BigCommerce) and fifteen
+webhook (`stripe`, `paypal`, `square`, `easypost`, `resend`, BigCommerce) and seventeen
 Vercel cron jobs. Customers get a Help Center at `/help` (articles in
 `apps/storefront/content/help`, searched locally) and order tracking at `/order-tracking` (order
 number and phone, or `/track/<tracking number>`, with a map of the last carrier scan). Wholesale
@@ -146,8 +146,9 @@ storefront's `/api/fundraiser-app`. It is **not** an npm workspace; it has its o
 - **Run:** `cd apps/fundraiser-app && npm install && npx expo start`. Square's native code
   needs a development build (`npx expo run:ios` / `run:android`), not Expo Go.
 - **Ship:** EAS Build and Submit (`npm run build:ios`, `npm run submit:ios`, and the
-  Android equivalents). `submit:ios` sends the build straight to the App Store Connect app,
-  ready for TestFlight.
+  Android equivalents). Every push to `main` that touches `apps/fundraiser-app` also starts an
+  EAS iOS build that auto-submits to TestFlight (the **fundraiser-app-testflight** workflow,
+  which needs an Expo access token set as a repository Actions setting; see the workflow file).
 
 ### Desktop admin apps — `apps/windows-admin`, `apps/macos-admin`
 
@@ -164,7 +165,8 @@ Labels print on 4×6 label stock or, by default on a new install, on a letter sh
 ship in bulk instead, the Orders list (in the browser too) exports any selection, or every
 order ready to ship, as one Pirate Ship import file, and its **Packing Slips** button prints
 every selected order's slip in one print job. Since release 2.2 every desktop table
-sorts by any column with a click on its header.
+sorts by any column with a click on its header. The Orders list also shows each order's
+BigCommerce status and filters or changes it, one order or every marked order at a time.
 
 Release 2.3 adds **show checkout** for loading the van before an event: scan the label on
 each case (hold Cmd, or Ctrl on Windows, while scanning for half a case), scan or type each
@@ -245,7 +247,7 @@ There are two copies of the developer documentation today, and they have drifted
 
 | | This repo (`salsadocs`) | Monorepo `apps/docs` |
 |---|---|---|
-| Pages | 122 (plus the owner runbook), 8 of them written only here | 181 |
+| Pages | 122 (plus the owner runbook), 8 of them written only here | 182 |
 | Last synced | June 2026 | Current |
 | Covers BigCommerce, fundraising site, mobile app, kiosks, desktop apps | No | Yes |
 
