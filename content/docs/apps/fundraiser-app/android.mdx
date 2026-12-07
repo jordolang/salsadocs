@@ -70,8 +70,16 @@ npm run submit:android              # upload to Google Play
 
 The Play Console needs an app created with package `net.josemadrid.fundraiser`, and the very first
 upload to Play must be done by hand in the Play Console; `submit:android` works after that. Build
-numbers (version codes) increment remotely; bump `version` in `app.json` for each release. The
-`preview` profile makes an internally distributed build for testers.
+numbers (version codes) increment remotely; bump `version` in `app.json` for each release.
+
+Testers don't need Google Play: `npx eas-cli@latest build --platform android --profile preview`
+makes an installable APK with an install link (expo.dev, the project, Builds). Before it takes
+card payments, add the EAS keystore's SHA-256 fingerprint (`npx eas-cli@latest credentials -p
+android`) with package `net.josemadrid.fundraiser` to the production application in the Square
+Developer Console; Square refuses Android payments from an unregistered signature. If the app is
+later tested through Google Play, register Play's app-signing key the same way. Push alerts on
+Android need a Firebase project first. The app repo's fundraiser mobile app guide has the full
+steps (josemadridsalsa #882).
 
 ## Troubleshooting
 

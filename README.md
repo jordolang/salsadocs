@@ -6,7 +6,7 @@ itself lives in a separate monorepo, [`jordolang/josemadridsalsa`](https://githu
 
 Start here if you want to know what the platform is made of, how the pieces talk to each
 other, and where to go next. Everything below was checked against the monorepo at commit
-`c4fc43e` (30 November 2026).
+`d389ea2` (7 December 2026).
 
 > **Planning in progress.** The full outline for the rest of this documentation, and the
 > list of what is stale or missing today, is in
@@ -97,14 +97,12 @@ The primary Next.js 16 app and the home of almost all product code: the public s
 customer accounts, cart and checkout, recipes and the Heat Index blog, wholesale, the
 staff admin panel (`/admin`), the desktop shell (`/admin-desktop`), point of sale
 (`/pos`), kiosk screens (`/kiosk`), about fifty API groups under `app/api`, every
-webhook (`stripe`, `paypal`, `square`, `easypost`, `resend`, BigCommerce) and seventeen
+webhook (`stripe`, `paypal`, `square`, `easypost`, `resend`, BigCommerce) and eighteen
 Vercel cron jobs. Customers get a Help Center at `/help` (articles in
 `apps/storefront/content/help`, searched locally) and order tracking at `/order-tracking` (order
 number and phone, or `/track/<tracking number>`, with a map of the last carrier scan). Wholesale
 buyers order by the case (in quarter-case steps) at `wholesale.josemadridsalsa.com`, which serves
-the `/wholesale-order` page and leads them into a wholesale account application. It is
-also the API for the 3D Battle Arena game (`/api/arena/*`: sign-in,
-player profiles, leaderboards, friends and game codes).
+the `/wholesale-order` page and leads them into a wholesale account application.
 
 - **Run:** `npm run dev` from the monorepo root → http://localhost:3000
 - **Deploy:** Vercel project `josemadridsalsa`, root directory `apps/storefront`, `main` only.
@@ -115,15 +113,16 @@ player profiles, leaderboards, friends and game codes).
 
 Its own Next.js app and its own Vercel project, replacing the old
 josemadridsalsafundraising.com. It serves the fundraising site (home, shop, groups, cart,
-sign-up), every public fundraiser page (`/fundraisers`, `/f`, `/arena`), the fundraiser
-portal and their APIs. It also serves the 3D Battle Arena game at `/battle-arena`
-(one static page copied in from the separate `battle-arena-3d` repository, also linked as a
-git submodule at `apps/battle-arena-3d`; each month's
-`/arena` page opens it), whose players sign in against the storefront's `/api/arena`. Its `/shop` reads the BigCommerce fundraising store live and hands
+sign-up), every public fundraiser page (`/fundraisers`, `/f`), the fundraiser portal and
+their APIs. The Battle Arena game and the monthly team battle were removed in December
+(josemadridsalsa #861); old `/arena` and `/battle-arena` links redirect to `/groups` and the home
+page. Its `/shop` reads the BigCommerce fundraising store live and hands
 carts to that store's checkout. Opening a group's page (or a seller's page) credits the cart to
 that group and seller, and checkout records that against the BigCommerce cart so the copied order is
 credited from it; BigCommerce's checkout answer is only a fallback. Each group page also offers
-branded sale kits. The
+branded sale kits. A fundraiser sale started on the main site (a seller's link, or a cart filled
+in a fundraiser's store) is sent to the group's or seller's page here, so it checks out through
+the fundraising store too. The
 storefront redirects (308) old fundraiser paths here, and this app sends main-site paths
 back.
 
@@ -206,7 +205,8 @@ XcodeGen.
   See [Where the docs live](#where-the-docs-live).
 - **`apps/office-display`** is a git submodule pointing at the separate `jms-office-display`
   repository: the TRMNL e-ink office display server, with its own Vercel project. Clone with
-  `--recurse-submodules` to get it and `apps/battle-arena-3d`.
+  `--recurse-submodules` to get it. It is the only submodule since `apps/battle-arena-3d` was
+  removed (#861).
 - **`apps/receipt-printer`** is a PowerShell script for the office PC. It polls the storefront's
   `/api/receipt-printer/feed` and prints a receipt on a USB thermal printer for every paid online
   and fundraising order, contact form message and fundraiser sign-up.
@@ -247,7 +247,7 @@ There are two copies of the developer documentation today, and they have drifted
 
 | | This repo (`salsadocs`) | Monorepo `apps/docs` |
 |---|---|---|
-| Pages | 122 (plus the owner runbook), 8 of them written only here | 182 |
+| Pages | 122 (plus the owner runbook), 8 of them written only here | 180 |
 | Last synced | June 2026 | Current |
 | Covers BigCommerce, fundraising site, mobile app, kiosks, desktop apps | No | Yes |
 

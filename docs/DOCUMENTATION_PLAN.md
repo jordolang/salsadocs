@@ -5,7 +5,7 @@ Jose Madrid Salsa platform. It records what the platform is made of today, what 
 already cover, what is stale or missing, and the outline every new page will fit into.
 
 Surveyed against `jordolang/josemadridsalsa` at commit `12ec8fa` (6 October 2026); inventory,
-domains and known inaccuracies refreshed against `c4fc43e` (30 November 2026).
+domains and known inaccuracies refreshed against `d389ea2` (7 December 2026).
 
 ---
 
@@ -39,7 +39,7 @@ What exists in the monorepo today, and how each piece is built, run and deployed
 | App | Path | Stack | Run locally | Build and deploy |
 |---|---|---|---|---|
 | Storefront (+ admin, POS, kiosk screens, desktop shell, all webhooks and crons) | `apps/storefront` | Next.js 16, React 19, Prisma 6, NextAuth 4 | `npm run dev` → :3000 | Vercel project `josemadridsalsa`, root `apps/storefront`, `main` only; `vercel-build` runs migrate, generate, permission seed, `next build` |
-| Fundraising site + fundraiser pages, portal, arena, 3D Battle Arena game (`/battle-arena`) | `apps/fundraising` | Next.js 16, shares core + storefront Prisma schema | `npm run dev:fundraising` → :3001 | Vercel project `josemadridsalsa-fundraising`, `main` only, `turbo-ignore`; `vercel-build` generates Prisma from `../storefront/prisma/schema.prisma` |
+| Fundraising site + fundraiser pages and portal | `apps/fundraising` | Next.js 16, shares core + storefront Prisma schema | `npm run dev:fundraising` → :3001 | Vercel project `josemadridsalsa-fundraising`, `main` only, `turbo-ignore`; `vercel-build` generates Prisma from `../storefront/prisma/schema.prisma` |
 | Fundraiser mobile app | `apps/fundraiser-app` | Expo SDK 57, React Native 0.86, Expo Router, Square Mobile Payments SDK via config plugin | `npx expo start`; dev build needed for Square | EAS Build / Submit (`build:ios`, `build:android`, `submit:*`); not an npm workspace |
 | Windows admin | `apps/windows-admin` | Electron 44, TypeScript, electron-updater | `npm run start --workspace=@jose-madrid/windows-admin` | **Desktop Apps** workflow → NSIS installer, optional code signing, update feed on Vercel Blob via `/api/desktop/updates` |
 | macOS admin | `apps/macos-admin` | Swift package, SwiftUI + WKWebView | `./build-app.sh` | Same workflow → `.dmg`, optional Developer ID signing and notarisation |
@@ -75,8 +75,6 @@ What exists in the monorepo today, and how each piece is built, run and deployed
 - **Printify.** Merch on `/merchandise` is read live from every Printify shop on the account
   (`PRINTIFY_API_TOKEN`, optional `PRINTIFY_SHOP_ID` list), paid through a Square payment link
   and submitted to Printify; `/api/cron/merch-orders` sweeps paid orders every 15 minutes.
-- **Battle Arena game.** The 3D game served by the fundraising app signs players in and stores
-  profiles, leaderboards, friends and game codes through the storefront's `/api/arena/*`.
 - **Email, social, analytics.** Resend + Nodemailer, scheduled publishing crons, Sentry,
   Amplitude, Vercel Analytics, all from the storefront.
 
@@ -88,7 +86,7 @@ What exists in the monorepo today, and how each piece is built, run and deployed
 | josemadridsalsa.com | 308 redirect to www |
 | fundraising.josemadridsalsa.com | Fundraising app (Vercel project `josemadridsalsa-fundraising`) |
 | shop.josemadridsalsa.com | BigCommerce main store: hosted checkout and customer accounts |
-| battle.josemadridsalsa.com | The `battle-arena-3d` game's own deployment |
+| battle.josemadridsalsa.com | The separate `battle-arena-3d` game's own deployment, no longer part of this platform (josemadridsalsa #861) |
 | josemadrid.net, www.josemadrid.net | 308 to the same path on www.josemadridsalsa.com, except `/api`, which still answers so webhooks and installed apps keep working (`apps/storefront/domain-redirects.mjs`). Kept for future side apps |
 | fundraising.josemadrid.net | 308 to fundraising.josemadridsalsa.com |
 | josemadridsalsafundraising.com | Legacy BigCommerce fundraising store and its checkout |
@@ -97,9 +95,9 @@ What exists in the monorepo today, and how each piece is built, run and deployed
 
 | | This repo | Monorepo `apps/docs` |
 |---|---|---|
-| MDX pages | 122, plus 7 owner-runbook pages and 9 Help Center pages written here | 182 |
+| MDX pages | 122, plus 7 owner-runbook pages and 9 Help Center pages written here | 180 |
 | Pages only here | 10: `integrations/shopify*.mdx` (Shopify is no longer used), `apps/fundraiser-app/*` (7 pages, salsadocs #18) and `integrations/google-analytics-admin-reporting.mdx` (#17) | 65 |
-| Shared pages whose text differs | 65 | |
+| Shared pages whose text differs | 66 | |
 | Last change | October 2026 | Ongoing, ships with code |
 
 **Customer Help Center.** `content/help` (9 articles, salsadocs #19) is written here, and
@@ -120,7 +118,7 @@ permissions, and the testing and versioning guides.
 **Known inaccuracies to fix wherever they live:**
 
 - `deployment/vercel.mdx` says no `vercel.json` is used; the storefront has one with a
-  custom build command and 17 crons (`merch-orders` was added for Printify, `hubspot-sync` for HubSpot, `social-metrics` and `timeclock-auto-clock-out` in November).
+  custom build command and 18 crons (`merch-orders` was added for Printify, `hubspot-sync` for HubSpot, `social-metrics` and `timeclock-auto-clock-out` in November, `phone-call-sync` for Aircall in December).
 - The monorepo `README.md` and `CLAUDE.md` describe four apps; there are eleven
   directories under `apps/`, and `CLAUDE.md` refers to `apps/ios/**`, which does not exist
   (the iPad app is `apps/ios-kiosk`).
@@ -137,7 +135,7 @@ merged from existing pages.
 
 ### Start here
 - Platform overview: the four sales channels, the app map, the data-flow diagram (**new**, adapted from this README)
-- Glossary: group ID, organizer seat, arena, Heat Index, store hash, channel (**new**)
+- Glossary: group ID, organizer seat, Heat Index, store hash, channel (**new**)
 - Who to call: BigCommerce, Square, Vercel, Supabase, QuickBooks support paths (**new**)
 
 ### Apps
@@ -173,7 +171,7 @@ social platforms, UploadThing, Sentry and Amplitude. Remove the Shopify pages.
 - Deploying: Vercel projects, domains, `main`-only deploys, `turbo-ignore`, rollback
 - Releasing the desktop apps (Desktop Apps workflow, signing secrets, update feed) (**new**)
 - Releasing the mobile app (EAS, store review, OTA updates) (**new**)
-- Scheduled jobs: all 17 crons, what each does and what to do when one fails
+- Scheduled jobs: all 18 crons, what each does and what to do when one fails
 - Webhooks: every inbound webhook, its secret and how to replay it (**new**)
 - Database: migrations, backups, Supabase, the green-build-failed-migration trap
 - Environment variables, per Vercel project (**new** per-project split)
@@ -190,7 +188,7 @@ Quick start, adding a feature, testing, code quality, debugging, versioning, API
    Actions workflow in the monorepo runs on every push to `main` that touches
    `apps/docs/content/**`, copies `content/docs` into this repo with a token scoped to
    it, and commits only when something changed. The first run closes the current gap
-   (70 missing pages, 65 stale ones as of 30 November) and removes the Shopify pages. The admin panel's
+   (69 missing pages, 66 stale ones as of 7 December) and removes the Shopify pages. The admin panel's
    existing per-page publisher (`/admin/developer/salsadocs`, which writes straight to this
    repo through `SALSADOCS_GITHUB_TOKEN`) would be overwritten by the next sync, so it
    should write to `apps/docs` instead, or be retired.
