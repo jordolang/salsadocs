@@ -39,10 +39,19 @@ live on the server, so the app mostly collects input, calls the API and shows th
           <File name="team.tsx" />
           <File name="more.tsx" />
         </Folder>
+        <Folder name="manage">
+          <File name="orders.tsx" />
+          <File name="announcements.tsx" />
+          <File name="gallery.tsx" />
+          <File name="page-settings.tsx" />
+          <File name="invite.tsx" />
+          <File name="settings.tsx" />
+        </Folder>
         <File name="sell.tsx" />
         <File name="new-order.tsx" />
         <File name="text-friends.tsx" />
         <File name="share-card.tsx" />
+        <File name="tap-to-pay.tsx" />
       </Folder>
       <Folder name="components">
         <File name="ui.tsx" />
@@ -94,13 +103,20 @@ an order screen.
 | Home tab | `(tabs)/index.tsx` | `GET /me`; sales, average order and shortcuts to Sell, Phone order, My orders and Team |
 | Orders tab | `(tabs)/orders.tsx` | `GET /orders`; finishes or cancels an unfinished card sale |
 | Team tab | `(tabs)/team.tsx` | `GET /organizer/overview`, `GET /organizer/sellers`, `POST /organizer/invite`, PIN reset, group PIN change; leaderboard, and for organizers the team sale alerts switch and the prize editor (both off by default) |
-| More tab | `(tabs)/more.tsx` | Card reader & Tap to Pay settings, sign out, **Delete my account** (`POST /account/delete`) |
+| Manage / Account tab | `(tabs)/more.tsx` | **Manage** for the organizer (links to the Manage screens below), **Account** for a seller; both end with card reader & Tap to Pay settings, permissions, sign out and **Delete my account** (`POST /account/delete`) |
+| All Orders | `manage/orders.tsx` | every order in the group, with who sold it |
+| Announcements | `manage/announcements.tsx` | `/organizer/announcements` (pinned and earlier posts, delete) |
+| Photos & Gallery | `manage/gallery.tsx` | `/organizer/gallery`, uploads through `/organizer/gallery/upload`, add and remove |
+| Page Settings | `manage/page-settings.tsx` | `/organizer/page` |
+| Invite Sellers | `manage/invite.tsx` | `/organizer/invite` |
+| Fundraiser Settings | `manage/settings.tsx` | `/organizer/settings` (switches, goal, name, end date) |
+| Tap to Pay on iPhone | `tap-to-pay.tsx` | Apple's Tap to Pay education and terms; only an organizer can accept the terms |
 | Sell (register) | `sell.tsx` | `GET /catalog`, `POST /orders`, card calls |
 | Phone order | `new-order.tsx` | `GET /catalog`, `POST /orders`, card calls |
 | Text friends | `text-friends.tsx` | shares the seller's link, then `POST /me/shared` |
 | Story card | `share-card.tsx` | shares a 9:16 story card (logo, goal thermometer, QR code) or a caption, then `POST /me/shared` |
 
-The four tabs live under `src/app/(tabs)/` with a bottom tab bar (`(tabs)/_layout.tsx`), styled dark with a gold accent since #805.
+The four tabs live under `src/app/(tabs)/` (the fourth is Manage or Account since #895) with a bottom tab bar (`(tabs)/_layout.tsx`), styled dark with a gold accent since #805.
 
 ## Session states
 

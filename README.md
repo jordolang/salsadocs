@@ -6,7 +6,7 @@ itself lives in a separate monorepo, [`jordolang/josemadridsalsa`](https://githu
 
 Start here if you want to know what the platform is made of, how the pieces talk to each
 other, and where to go next. Everything below was checked against the monorepo at commit
-`d389ea2` (7 December 2026).
+`56e42e2` (14 December 2026).
 
 > **Planning in progress.** The full outline for the rest of this documentation, and the
 > list of what is stale or missing today, is in
@@ -97,12 +97,17 @@ The primary Next.js 16 app and the home of almost all product code: the public s
 customer accounts, cart and checkout, recipes and the Heat Index blog, wholesale, the
 staff admin panel (`/admin`), the desktop shell (`/admin-desktop`), point of sale
 (`/pos`), kiosk screens (`/kiosk`), about fifty API groups under `app/api`, every
-webhook (`stripe`, `paypal`, `square`, `easypost`, `resend`, BigCommerce) and eighteen
+webhook (`stripe`, `paypal`, `square`, `easypost`, `resend`, BigCommerce) and twenty-one
 Vercel cron jobs. Customers get a Help Center at `/help` (articles in
 `apps/storefront/content/help`, searched locally) and order tracking at `/order-tracking` (order
 number and phone, or `/track/<tracking number>`, with a map of the last carrier scan). Wholesale
 buyers order by the case (in quarter-case steps) at `wholesale.josemadridsalsa.com`, which serves
-the `/wholesale-order` page and leads them into a wholesale account application.
+the `/wholesale-order` page and leads them into a wholesale account application. Retail
+orders have 7 business days of processing and ship on the following Thursday (the cart shows
+the date); a cron buys each one's UPS or USPS label through ParcelPath beforehand, and Admin ›
+Shipping › Thursday labels prints the week's labels with their packing slips. JMS Connect
+(`/api/mcp`) is an OAuth-protected MCP server that lets Claude and other authorized MCP clients
+read business data and propose changes for staff to approve.
 
 - **Run:** `npm run dev` from the monorepo root → http://localhost:3000
 - **Deploy:** Vercel project `josemadridsalsa`, root directory `apps/storefront`, `main` only.
@@ -122,7 +127,9 @@ that group and seller, and checkout records that against the BigCommerce cart so
 credited from it; BigCommerce's checkout answer is only a fallback. Each group page also offers
 branded sale kits. A fundraiser sale started on the main site (a seller's link, or a cart filled
 in a fundraiser's store) is sent to the group's or seller's page here, so it checks out through
-the fundraising store too. The
+the fundraising store too. `/premium` describes Premium Fundraising Pages (a custom-designed group
+page) and takes requests for them; the first, Lucas Ford Racing, is served at
+lucasford.josemadridsalsa.com. The
 storefront redirects (308) old fundraiser paths here, and this app sends main-site paths
 back.
 
@@ -136,7 +143,7 @@ One Expo / React Native app (`net.josemadrid.fundraiser`) that every group uses.
 fundraiser turns the app on for the group and emails the organizer a one-time setup link; the
 organizer invites sellers with a QR code or link. A seller scans that code (or enters the group
 ID and group PIN), picks a personal PIN, and takes orders from four tabs (Home, Orders, Team,
-More): a
+and Manage for the organizer or Account for a seller): a
 Square-style register for face-to-face sales, or a phone-order form for delivery later.
 Cards go through Square's Mobile Payments SDK, wired in by a custom config plugin
 (`plugins/with-square-mobile-payments.js`). All prices and orders come from the
@@ -177,7 +184,10 @@ sign-ups that were never approved and have no orders can be removed with **Deny 
 printing, downloads and uploads in the macOS app, and a **Live Chat** section answers website chat
 visitors from the desktop. For shipments that aren't store orders, the web admin's **Bulk
 Shipments** page (`/admin/shipping/bulk`) turns one address and a case count into a Pirate Ship
-import file with one label per box.
+import file with one label per box. Release 2.5 gives the desktop the web admin's silver and red
+colors, draws 25 more admin pages natively and opens any other web admin page in a tab. Phone
+orders take packs, free shipping and a total override, manual orders can be edited, and a
+**Salsa due** page lists the salsa upcoming fundraisers need.
 
 - **Windows:** Electron 44 + TypeScript, packaged by electron-builder as an NSIS
   installer (`JoseMadridSalsaAdmin-Setup-<version>.exe`). Run with
@@ -247,7 +257,7 @@ There are two copies of the developer documentation today, and they have drifted
 
 | | This repo (`salsadocs`) | Monorepo `apps/docs` |
 |---|---|---|
-| Pages | 122 (plus the owner runbook), 8 of them written only here | 180 |
+| Pages | 122 (plus the owner runbook), 8 of them written only here | 182 |
 | Last synced | June 2026 | Current |
 | Covers BigCommerce, fundraising site, mobile app, kiosks, desktop apps | No | Yes |
 

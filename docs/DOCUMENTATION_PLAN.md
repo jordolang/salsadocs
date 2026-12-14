@@ -5,7 +5,7 @@ Jose Madrid Salsa platform. It records what the platform is made of today, what 
 already cover, what is stale or missing, and the outline every new page will fit into.
 
 Surveyed against `jordolang/josemadridsalsa` at commit `12ec8fa` (6 October 2026); inventory,
-domains and known inaccuracies refreshed against `d389ea2` (7 December 2026).
+domains and known inaccuracies refreshed against `56e42e2` (14 December 2026).
 
 ---
 
@@ -86,6 +86,7 @@ What exists in the monorepo today, and how each piece is built, run and deployed
 | josemadridsalsa.com | 308 redirect to www |
 | fundraising.josemadridsalsa.com | Fundraising app (Vercel project `josemadridsalsa-fundraising`) |
 | shop.josemadridsalsa.com | BigCommerce main store: hosted checkout and customer accounts |
+| lucasford.josemadridsalsa.com | Lucas Ford Racing's premium fundraiser page, served by the fundraising app (josemadridsalsa #915) |
 | battle.josemadridsalsa.com | The separate `battle-arena-3d` game's own deployment, no longer part of this platform (josemadridsalsa #861) |
 | josemadrid.net, www.josemadrid.net | 308 to the same path on www.josemadridsalsa.com, except `/api`, which still answers so webhooks and installed apps keep working (`apps/storefront/domain-redirects.mjs`). Kept for future side apps |
 | fundraising.josemadrid.net | 308 to fundraising.josemadridsalsa.com |
@@ -95,7 +96,7 @@ What exists in the monorepo today, and how each piece is built, run and deployed
 
 | | This repo | Monorepo `apps/docs` |
 |---|---|---|
-| MDX pages | 122, plus 7 owner-runbook pages and 9 Help Center pages written here | 180 |
+| MDX pages | 122, plus 7 owner-runbook pages and 9 Help Center pages written here | 182 |
 | Pages only here | 10: `integrations/shopify*.mdx` (Shopify is no longer used), `apps/fundraiser-app/*` (7 pages, salsadocs #18) and `integrations/google-analytics-admin-reporting.mdx` (#17) | 65 |
 | Shared pages whose text differs | 66 | |
 | Last change | October 2026 | Ongoing, ships with code |
@@ -118,7 +119,7 @@ permissions, and the testing and versioning guides.
 **Known inaccuracies to fix wherever they live:**
 
 - `deployment/vercel.mdx` says no `vercel.json` is used; the storefront has one with a
-  custom build command and 18 crons (`merch-orders` was added for Printify, `hubspot-sync` for HubSpot, `social-metrics` and `timeclock-auto-clock-out` in November, `phone-call-sync` for Aircall in December).
+  custom build command and 18 crons (`merch-orders` was added for Printify, `hubspot-sync` for HubSpot, `social-metrics` and `timeclock-auto-clock-out` in November, `phone-call-sync` for Aircall, `weekly-newsletter`, `retail-labels` for ParcelPath and `blog-publish` in December).
 - The monorepo `README.md` and `CLAUDE.md` describe four apps; there are eleven
   directories under `apps/`, and `CLAUDE.md` refers to `apps/ios/**`, which does not exist
   (the iPad app is `apps/ios-kiosk`).
@@ -171,7 +172,7 @@ social platforms, UploadThing, Sentry and Amplitude. Remove the Shopify pages.
 - Deploying: Vercel projects, domains, `main`-only deploys, `turbo-ignore`, rollback
 - Releasing the desktop apps (Desktop Apps workflow, signing secrets, update feed) (**new**)
 - Releasing the mobile app (EAS, store review, OTA updates) (**new**)
-- Scheduled jobs: all 18 crons, what each does and what to do when one fails
+- Scheduled jobs: all 21 crons, what each does and what to do when one fails
 - Webhooks: every inbound webhook, its secret and how to replay it (**new**)
 - Database: migrations, backups, Supabase, the green-build-failed-migration trap
 - Environment variables, per Vercel project (**new** per-project split)
@@ -188,7 +189,7 @@ Quick start, adding a feature, testing, code quality, debugging, versioning, API
    Actions workflow in the monorepo runs on every push to `main` that touches
    `apps/docs/content/**`, copies `content/docs` into this repo with a token scoped to
    it, and commits only when something changed. The first run closes the current gap
-   (69 missing pages, 66 stale ones as of 7 December) and removes the Shopify pages. The admin panel's
+   (71 missing pages, 66 stale ones as of 14 December) and removes the Shopify pages. The admin panel's
    existing per-page publisher (`/admin/developer/salsadocs`, which writes straight to this
    repo through `SALSADOCS_GITHUB_TOKEN`) would be overwritten by the next sync, so it
    should write to `apps/docs` instead, or be retired.
