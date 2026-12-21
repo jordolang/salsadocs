@@ -28,6 +28,7 @@ live on the server, so the app mostly collects input, calls the API and shows th
       <Folder name="app" defaultOpen>
         <File name="_layout.tsx" />
         <File name="welcome.tsx" />
+        <File name="get-access.tsx" />
         <File name="join.tsx" />
         <File name="reclaim.tsx" />
         <File name="scan-invite.tsx" />
@@ -95,7 +96,8 @@ an order screen.
 
 | Screen | File | Calls |
 |---|---|---|
-| Welcome | `welcome.tsx` | none; links to Join or Get back in |
+| Welcome | `welcome.tsx` | none; links to Join, Get back in, or **I'm an organizer** |
+| Organizer sign-in | `get-access.tsx` | `POST /access-request` with the fundraiser's email; the server turns the app on and emails the group ID and PIN (#938) |
 | Join your group | `join.tsx` | `POST /group`, then `POST /register` (asks for parent approval); can open the QR scanner |
 | Scan invite | `scan-invite.tsx` | reads the organizer's invite QR code, then `POST /group` |
 | Get back in | `reclaim.tsx` | `POST /roster`, then `POST /reclaim` |

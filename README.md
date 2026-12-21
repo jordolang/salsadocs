@@ -6,7 +6,7 @@ itself lives in a separate monorepo, [`jordolang/josemadridsalsa`](https://githu
 
 Start here if you want to know what the platform is made of, how the pieces talk to each
 other, and where to go next. Everything below was checked against the monorepo at commit
-`56e42e2` (14 December 2026).
+`a6e2b74` (21 December 2026).
 
 > **Planning in progress.** The full outline for the rest of this documentation, and the
 > list of what is stale or missing today, is in
@@ -140,7 +140,10 @@ back.
 ### Fundraiser mobile app — `apps/fundraiser-app`
 
 One Expo / React Native app (`net.josemadrid.fundraiser`) that every group uses. Approving a
-fundraiser turns the app on for the group and emails the organizer a one-time setup link; the
+fundraiser turns the app on for the group and emails the organizer a one-time setup link. An
+organizer can also ask for the app under Settings › Mobile App in the fundraiser portal, which
+adds them to the app's TestFlight group (#946), or tap **I'm an organizer** in the app to have the
+group ID and PIN emailed to the fundraiser's address (#938). The
 organizer invites sellers with a QR code or link. A seller scans that code (or enters the group
 ID and group PIN), picks a personal PIN, and takes orders from four tabs (Home, Orders, Team,
 and Manage for the organizer or Account for a seller): a
@@ -215,8 +218,10 @@ XcodeGen.
   See [Where the docs live](#where-the-docs-live).
 - **`apps/office-display`** is a git submodule pointing at the separate `jms-office-display`
   repository: the TRMNL e-ink office display server, with its own Vercel project. Clone with
-  `--recurse-submodules` to get it. It is the only submodule since `apps/battle-arena-3d` was
-  removed (#861).
+  `--recurse-submodules` to get it and the two game submodules below.
+- **`apps/lucas-racing-game`** (the separate `the-ladder` repository, #941) and
+  **`apps/salsa-kings-game`** (`Salsa-Kings`, #943) are game submodules shown on the Lucas Ford
+  Racing page and the not-yet-launched `/games` page (#950).
 - **`apps/receipt-printer`** is a PowerShell script for the office PC. It polls the storefront's
   `/api/receipt-printer/feed` and prints a receipt on a USB thermal printer for every paid online
   and fundraising order, contact form message and fundraiser sign-up.
@@ -257,7 +262,7 @@ There are two copies of the developer documentation today, and they have drifted
 
 | | This repo (`salsadocs`) | Monorepo `apps/docs` |
 |---|---|---|
-| Pages | 122 (plus the owner runbook), 8 of them written only here | 182 |
+| Pages | 122 (plus the owner runbook), 8 of them written only here | 183 |
 | Last synced | June 2026 | Current |
 | Covers BigCommerce, fundraising site, mobile app, kiosks, desktop apps | No | Yes |
 
