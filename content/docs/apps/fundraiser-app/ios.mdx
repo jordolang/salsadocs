@@ -156,4 +156,11 @@ The app's Square application id and the storefront's Square connection are in di
 environments (production and sandbox), or the storefront has no `SQUARE_LOCATION_ID` or Square
 connection. See [application id and environments](/docs/apps/fundraiser-app/square-sdk#application-id-and-environments).
 </Accordion>
+<Accordion title="The app asks the seller to turn on location before a card sale">
+Square refuses card payments without a precise location. iOS reports location as granted even
+when **Precise Location** is off for the app or Location Services is off phone-wide, so the app
+treats both as missing and shows the seller how to fix them in Settings (#837). Errors about the
+shop's Square location, which no phone setting fixes, are shown as they are, and a canceled card
+sale records its reason on the order's admin notes (#843).
+</Accordion>
 </Accordions>
