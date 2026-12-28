@@ -113,8 +113,8 @@ an order screen.
 | Invite Sellers | `manage/invite.tsx` | `/organizer/invite` |
 | Fundraiser Settings | `manage/settings.tsx` | `/organizer/settings` (switches, goal, name, end date) |
 | Tap to Pay on iPhone | `tap-to-pay.tsx` | Apple's Tap to Pay education and terms; only an organizer can accept the terms |
-| Sell (register) | `sell.tsx` | `GET /catalog`, `POST /orders`, card calls |
-| Phone order | `new-order.tsx` | `GET /catalog`, `POST /orders`, card calls |
+| Sell (register) | `sell.tsx` | `GET /catalog`, `POST /orders`, card calls; asks for the customer's name, email and phone and delivery to the organizer or shipping to the customer (#969) |
+| Phone order | `new-order.tsx` | `GET /catalog`, `POST /orders`, card calls; same customer details and delivery choice |
 | Text friends | `text-friends.tsx` | shares the seller's link, then `POST /me/shared` |
 | Story card | `share-card.tsx` | shares a 9:16 story card (logo, goal thermometer, QR code) or a caption, then `POST /me/shared` |
 

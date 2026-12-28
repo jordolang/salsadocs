@@ -5,7 +5,7 @@ Jose Madrid Salsa platform. It records what the platform is made of today, what 
 already cover, what is stale or missing, and the outline every new page will fit into.
 
 Surveyed against `jordolang/josemadridsalsa` at commit `12ec8fa` (6 October 2026); inventory,
-domains and known inaccuracies refreshed against `a6e2b74` (21 December 2026).
+domains and known inaccuracies refreshed against `fd49976` (28 December 2026).
 
 ---
 
@@ -70,8 +70,10 @@ What exists in the monorepo today, and how each piece is built, run and deployed
   from the storefront; payments land at `SQUARE_LOCATION_ID`.
 - **Desktop and kiosk apps.** Load storefront pages (`/admin-desktop`, `/kiosk`) and so
   share its sessions, data and deploys.
-- **QuickBooks.** Hourly `/api/cron/quickbooks-sync`; BigCommerce orders only sync when
-  `BIGCOMMERCE_ORDERS_TO_QUICKBOOKS=true`.
+- **QuickBooks.** Hourly `/api/cron/quickbooks-sync`. Orders copied from BigCommerce sync when
+  `BIGCOMMERCE_ORDERS_TO_QUICKBOOKS=true`, or, per store, from the date in
+  `BIGCOMMERCE_QUICKBOOKS_START` (main store, #978) or `BIGCOMMERCE_FUNDRAISING_QUICKBOOKS_START`
+  (fundraising store, #983); with none set, only the site's own orders sync.
 - **Printify.** Merch on `/merchandise` is read live from every Printify shop on the account
   (`PRINTIFY_API_TOKEN`, optional `PRINTIFY_SHOP_ID` list), paid through a Square payment link
   and submitted to Printify; `/api/cron/merch-orders` sweeps paid orders every 15 minutes.
@@ -96,9 +98,9 @@ What exists in the monorepo today, and how each piece is built, run and deployed
 
 | | This repo | Monorepo `apps/docs` |
 |---|---|---|
-| MDX pages | 122, plus 7 owner-runbook pages and 9 Help Center pages written here | 183 |
+| MDX pages | 122, plus 7 owner-runbook pages and 9 Help Center pages written here | 184 |
 | Pages only here | 10: `integrations/shopify*.mdx` (Shopify is no longer used), `apps/fundraiser-app/*` (7 pages, salsadocs #18) and `integrations/google-analytics-admin-reporting.mdx` (#17) | 65 |
-| Shared pages whose text differs | 66 | |
+| Shared pages whose text differs | 68 | |
 | Last change | October 2026 | Ongoing, ships with code |
 
 **Customer Help Center.** `content/help` (9 articles, salsadocs #19) is written here, and
@@ -119,7 +121,7 @@ permissions, and the testing and versioning guides.
 **Known inaccuracies to fix wherever they live:**
 
 - `deployment/vercel.mdx` says no `vercel.json` is used; the storefront has one with a
-  custom build command and 18 crons (`merch-orders` was added for Printify, `hubspot-sync` for HubSpot, `social-metrics` and `timeclock-auto-clock-out` in November, `phone-call-sync` for Aircall, `weekly-newsletter`, `retail-labels` for ParcelPath and `blog-publish` in December).
+  custom build command and 22 crons (`merch-orders` was added for Printify, `hubspot-sync` for HubSpot, `social-metrics` and `timeclock-auto-clock-out` in November, `phone-call-sync` for Aircall, `weekly-newsletter`, `retail-labels` for ParcelPath, `blog-publish` and `scrape-jobs` for Bright Data in December).
 - The monorepo `README.md` and `CLAUDE.md` describe four apps; there are eleven
   directories under `apps/`, and `CLAUDE.md` refers to `apps/ios/**`, which does not exist
   (the iPad app is `apps/ios-kiosk`).
@@ -172,7 +174,7 @@ social platforms, UploadThing, Sentry and Amplitude. Remove the Shopify pages.
 - Deploying: Vercel projects, domains, `main`-only deploys, `turbo-ignore`, rollback
 - Releasing the desktop apps (Desktop Apps workflow, signing secrets, update feed) (**new**)
 - Releasing the mobile app (EAS, store review, OTA updates) (**new**)
-- Scheduled jobs: all 21 crons, what each does and what to do when one fails
+- Scheduled jobs: all 22 crons, what each does and what to do when one fails
 - Webhooks: every inbound webhook, its secret and how to replay it (**new**)
 - Database: migrations, backups, Supabase, the green-build-failed-migration trap
 - Environment variables, per Vercel project (**new** per-project split)
@@ -189,7 +191,7 @@ Quick start, adding a feature, testing, code quality, debugging, versioning, API
    Actions workflow in the monorepo runs on every push to `main` that touches
    `apps/docs/content/**`, copies `content/docs` into this repo with a token scoped to
    it, and commits only when something changed. The first run closes the current gap
-   (72 missing pages, 66 stale ones as of 21 December) and removes the Shopify pages. The admin panel's
+   (73 missing pages, 68 stale ones as of 28 December) and removes the Shopify pages. The admin panel's
    existing per-page publisher (`/admin/developer/salsadocs`, which writes straight to this
    repo through `SALSADOCS_GITHUB_TOKEN`) would be overwritten by the next sync, so it
    should write to `apps/docs` instead, or be retired.
